@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenModel-Radar · 全球开源大模型追踪雷达与本地运行全景指南</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-6">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- Top Header -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">LIVE TRACKER</span>
+            <span class="text-xs text-[var(--muted-foreground)]">收录全球顶尖 AI 实验室最新开源旗舰</span>
+          </div>
+          <h1 class="text-2xl font-extrabold mt-1 tracking-tight">OpenModel-Radar 开源大模型雷达</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">
+            追踪 Qwen · DeepSeek · Meta Llama · Microsoft Phi · Google Gemma · Mistral · 智谱 等最新发布、下载源与显卡门槛
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="text-right hidden sm:block">
+            <div class="text-xs text-[var(--muted-foreground)]">已收录旗舰架构</div>
+            <div id="statTotalModels" class="text-lg font-bold">10 款模型</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hardware Matching Calculator Bar -->
+      <div class="mt-6 pt-5 border-t border-[var(--border)] bg-[var(--background)] rounded-xl p-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="text-xs font-bold text-[var(--foreground)] flex items-center gap-1.5">
+              <span>🖥️ 硬件匹配计算器：输入你的 GPU 显存 (VRAM)</span>
+              <span id="vramDisplayBadge" class="px-2 py-0.5 rounded text-xs bg-[var(--secondary)] font-mono font-bold">16 GB</span>
+            </div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">系统将自动为你高亮并筛选出你当前电脑能丝滑跑起来的最新模型</div>
+          </div>
+          <div class="flex items-center gap-3 w-full md:w-80">
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">6G</span>
+            <input id="vramSlider" type="range" min="6" max="80" step="2" value="16" oninput="onVramSliderChange(this.value)" class="w-full" />
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">80G+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters & Search Toolbar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+      <div class="flex flex-wrap items-center gap-1.5" id="companyFilterButtons">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="flex items-center gap-2 w-full lg:w-72">
+        <input id="searchInput" type="text" placeholder="搜索模型、显卡、架构关键词..." oninput="onSearchChange()" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-xs text-[var(--foreground)] placeholder-[var(--muted-foreground)]" />
+      </div>
+    </div>
+
+    <!-- Models Grid -->
+    <div id="modelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Footer & Update instructions -->
+    <div class="text-center py-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+      <div>OpenModel-Radar · 支持通过 <code>python scripts/tracker.py check</code> 自动追踪 HuggingFace 最新动态</div>
+      <div>所有模型均提供 HuggingFace 原始权重、ModelScope 国内镜像、Ollama 一键命令与 GGUF 量化版本</div>
+    </div>
+
+  </div>
+
+  <script>
+    const MODELS_DATA = [
+      {
+        "id": "qwen3.8-27b",
+        "company": "Alibaba (阿里)",
+        "company_id": "qwen",
+        "model_name": "Qwen3.8-27B",
+        "release_date": "2026-08-14",
+        "badge": "最新发布",
+        "category": "Reasoning & Agent",
+        "type": "Dense",
+        "params": "27B",
+        "context": "128K (可达 1M)",
+        "features": ["长链多步深度思考 (Thinking)", "原生视觉多模态理解", "Agent 长程任务规划"],
+        "min_vram": 16,
+        "rec_vram": 24,
+        "quant_tip": "Q4_K_M (约 17.5G) / FP8 (约 28G)",
+        "gpus": ["RTX 4090 24G", "双卡 3060/4060 (16G+)", "Mac M系列 32G+", "Kaggle 双 T4 (32G)"],
+        "hf_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+        "ms_url": "https://modelscope.cn/models/qwen/Qwen3.8-27B",
+        "gguf_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+        "ollama_cmd": "ollama run qwen3.8:27b",
+        "vllm_cmd": "vllm serve Qwen/Qwen3.8-27B --gpu-memory-utilization 0.95"
+      },
+      {
+        "id": "qwen3-coder-30b",
+        "company": "Alibaba (阿里)",
+        "company_id": "qwen",
+        "model_name": "Qwen3-Coder-30B",
+        "release_date": "2025-07-22",
+        "badge": "代码神器",
+        "category": "Coding & Agent",
+        "type": "Sparse MoE",
+        "params": "30B 总量 / 3.3B 激活",
+        "context": "128K",
+        "features": ["代码智能体 (Agentic Coding)", "跨文件重构", "双卡自动平摊推理"],
+        "min_vram": 18,
+        "rec_vram": 24,
+        "quant_tip": "Q4_K_M (约 19GB 显存)",
+        "gpus": ["RTX 3090/4090 24G", "Kaggle 双卡 T4 (32G)", "Mac M系列 24G+"],
+        "hf_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B",
+        "ms_url": "https://modelscope.cn/models/qwen/Qwen3-Coder-30B",
+        "gguf_url": "https://huggingface.co/unsloth/Qwen3-Coder-30B-GGUF",
+        "ollama_cmd": "ollama run qwen3-coder:30b",
+        "vllm_cmd": "vllm serve Qwen/Qwen3-Coder-30B --gpu-memory-utilization 0.9"
+      },
+      {
+        "id": "deepseek-r1",
+        "company": "DeepSeek (深度求索)",
+        "company_id": "deepseek",
+        "model_name": "DeepSeek-R1 (蒸馏/满血)",
+        "release_date": "2025-01-22",
+        "badge": "推理天花板",
+        "category": "Reasoning & Math",
+        "type": "MoE (满血) / Dense (蒸馏)",
+        "params": "671B 满血 / 7B~70B 蒸馏",
+        "context": "128K",
+        "features": ["纯强化学习慢思考", "思维链自反思自纠错", "数学/代码逻辑卓越"],
+        "min_vram": 6,
+        "rec_vram": 24,
+        "quant_tip": "推荐 14B(需10G) 或 32B(需20G) 端侧版",
+        "gpus": ["7B: 3060 8G+", "14B/32B: 4090 24G", "70B: 双 4090 或 Mac 64G+", "满血: 多卡集群"],
+        "hf_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+        "ms_url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-R1",
+        "gguf_url": "https://huggingface.co/unsloth/DeepSeek-R1-GGUF",
+        "ollama_cmd": "ollama run deepseek-r1:14b",
+        "vllm_cmd": "vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+      },
+      {
+        "id": "deepseek-v3.1",
+        "company": "DeepSeek (深度求索)",
+        "company_id": "deepseek",
+        "model_name": "DeepSeek-V3.1",
+        "release_date": "2025-05-18",
+        "badge": "开源标杆",
+        "category": "General & Agent",
+        "type": "Sparse MoE (MLA)",
+        "params": "671B (37B 激活)",
+        "context": "128K",
+        "features": ["思考与非思考模式切换", "极强工具调用 (Tool Calling)", "超高性价比架构"],
+        "min_vram": 24,
+        "rec_vram": 80,
+        "quant_tip": "日常建议使用轻量蒸馏版或云端 API",
+        "gpus": ["企业私有化: 4×A100 或 8×H20", "个人推荐使用蒸馏衍生版"],
+        "hf_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+        "ms_url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V3",
+        "gguf_url": "https://huggingface.co/unsloth/DeepSeek-V3-GGUF",
+        "ollama_cmd": "ollama run deepseek-v3",
+        "vllm_cmd": "vllm serve deepseek-ai/DeepSeek-V3 --tensor-parallel-size 8"
+      },
+      {
+        "id": "llama-3.3-70b",
+        "company": "Meta",
+        "company_id": "meta",
+        "model_name": "Llama 3.3 70B",
+        "release_date": "2024-12-06",
+        "badge": "工业标准",
+        "category": "General Foundation",
+        "type": "Dense",
+        "params": "70B",
+        "context": "128K",
+        "features": ["能力比肩 405B 的极致蒸馏版", "庞大的全球开源生态", "极高精度指令遵循"],
+        "min_vram": 38,
+        "rec_vram": 48,
+        "quant_tip": "Q4_K_M (约 40GB 显存) / 2-bit (约 24G)",
+        "gpus": ["双卡 RTX 3090/4090 (24G×2)", "Mac Studio 64G+", "单卡 A6000 48G"],
+        "hf_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+        "ms_url": "https://modelscope.cn/models/LLM-Research/Llama-3.3-70B-Instruct",
+        "gguf_url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF",
+        "ollama_cmd": "ollama run llama3.3:70b",
+        "vllm_cmd": "vllm serve meta-llama/Llama-3.3-70B-Instruct --tensor-parallel-size 2"
+      },
+      {
+        "id": "llama-3.2-vision",
+        "company": "Meta",
+        "company_id": "meta",
+        "model_name": "Llama 3.2 Vision 11B",
+        "release_date": "2024-09-25",
+        "badge": "轻量多模态",
+        "category": "Vision",
+        "type": "Dense Multimodal",
+        "params": "11B",
+        "context": "128K",
+        "features": ["高分辨率图像与图表推理", "文档与 OCR 原生解析", "轻量化单卡部署"],
+        "min_vram": 8,
+        "rec_vram": 16,
+        "quant_tip": "Q4_K_M 仅需 8~9GB 显存",
+        "gpus": ["RTX 3060 12G", "RTX 4070 12G", "Mac 16GB+"],
+        "hf_url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct",
+        "ms_url": "https://modelscope.cn/models/LLM-Research/Llama-3.2-11B-Vision-Instruct",
+        "gguf_url": "https://huggingface.co/unsloth/Llama-3.2-11B-Vision-Instruct-GGUF",
+        "ollama_cmd": "ollama run llama3.2-vision:11b",
+        "vllm_cmd": "vllm serve meta-llama/Llama-3.2-11B-Vision-Instruct"
+      },
+      {
+        "id": "phi-4-14b",
+        "company": "Microsoft",
+        "company_id": "microsoft",
+        "model_name": "Phi-4 (14B Reasoning)",
+        "release_date": "2024-12-12",
+        "badge": "越级小钢炮",
+        "category": "Reasoning & SLM",
+        "type": "Dense",
+        "params": "14B",
+        "context": "16K / 32K",
+        "features": ["高质量教科书合成数据", "以小博大的数学推理能力", "极适合端侧 Agent 部署"],
+        "min_vram": 9,
+        "rec_vram": 16,
+        "quant_tip": "Q4_K_M (约 9.5GB 显存)",
+        "gpus": ["RTX 3060 12G", "RTX 4060Ti 16G", "Mac 16GB+"],
+        "hf_url": "https://huggingface.co/microsoft/phi-4",
+        "ms_url": "https://modelscope.cn/models/LLM-Research/phi-4",
+        "gguf_url": "https://huggingface.co/unsloth/phi-4-GGUF",
+        "ollama_cmd": "ollama run phi4:14b",
+        "vllm_cmd": "vllm serve microsoft/phi-4 --trust-remote-code"
+      },
+      {
+        "id": "gemma-2-27b",
+        "company": "Google",
+        "company_id": "google",
+        "model_name": "Gemma 2 (27B / 9B)",
+        "release_date": "2024-06-27",
+        "badge": "学术领先",
+        "category": "General Foundation",
+        "type": "Dense",
+        "params": "27B / 9B",
+        "context": "8K",
+        "features": ["同级别极高的评测分数", "Logit Soft-Capping 架构", "强大的知识记忆与表达"],
+        "min_vram": 6,
+        "rec_vram": 20,
+        "quant_tip": "9B 仅需 6G; 27B Q4 需 16~18GB",
+        "gpus": ["9B: 3060 12G", "27B: 4090 24G 或 双 T4 (32G)", "Mac 24G+"],
+        "hf_url": "https://huggingface.co/google/gemma-2-27b-it",
+        "ms_url": "https://modelscope.cn/models/LLM-Research/gemma-2-27b-it",
+        "gguf_url": "https://huggingface.co/bartowski/gemma-2-27b-it-GGUF",
+        "ollama_cmd": "ollama run gemma2:27b",
+        "vllm_cmd": "vllm serve google/gemma-2-27b-it"
+      },
+      {
+        "id": "mistral-codestral",
+        "company": "Mistral AI",
+        "company_id": "mistral",
+        "model_name": "Codestral 22B / Large 2",
+        "release_date": "2024-07-24",
+        "badge": "欧洲之光",
+        "category": "Coding & Enterprise",
+        "type": "Dense",
+        "params": "22B (Codestral) / 123B (Large)",
+        "context": "256K (超长)",
+        "features": ["80+ 编程语言原生理解", "Fill-in-the-Middle 填空补全", "256K 极长上下文窗口"],
+        "min_vram": 14,
+        "rec_vram": 24,
+        "quant_tip": "Codestral 22B: Q4_K_M 仅需 14GB 显存",
+        "gpus": ["RTX 4070Ti/4080/4090", "Mac M系列 24G+"],
+        "hf_url": "https://huggingface.co/mistralai/Codestral-22B-v0.1",
+        "ms_url": "https://modelscope.cn/models/LLM-Research/Mistral-Large-Instruct-2407",
+        "gguf_url": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF",
+        "ollama_cmd": "ollama run codestral:22b",
+        "vllm_cmd": "vllm serve mistralai/Codestral-22B-v0.1"
+      },
+      {
+        "id": "glm-4-9b-chat",
+        "company": "Zhipu AI (智谱)",
+        "company_id": "zhipu",
+        "model_name": "GLM-4-9B-Chat / GLM-4V",
+        "release_date": "2024-06-05",
+        "badge": "中文极佳",
+        "category": "Bilingual & Function Call",
+        "type": "Dense",
+        "params": "9B",
+        "context": "128K (Chat) / 1M",
+        "features": ["极佳的中文语义与成语理解", "支持多轮函数调用 (Function Call)", "原生视觉多模态"],
+        "min_vram": 6,
+        "rec_vram": 12,
+        "quant_tip": "INT4 仅需 5.5GB 显存即可满血运行",
+        "gpus": ["RTX 3060 12G", "RTX 4060 8G", "Mac 16G+"],
+        "hf_url": "https://huggingface.co/THUDM/glm-4-9b-chat",
+        "ms_url": "https://modelscope.cn/models/ZhipuAI/glm-4-9b-chat",
+        "gguf_url": "https://huggingface.co/THUDM/glm-4-9b-chat-GGUF",
+        "ollama_cmd": "ollama run glm4:9b",
+        "vllm_cmd": "vllm serve THUDM/glm-4-9b-chat --trust-remote-code"
+      }
+    ];
+
+    let selectedCompany = "all";
+    let filterVram = 16;
+    let searchQuery = "";
+
+    const COMPANIES = [
+      { id: "all", label: "全部厂商" },
+      { id: "qwen", label: "阿里 Qwen" },
+      { id: "deepseek", label: "DeepSeek" },
+      { id: "meta", label: "Meta Llama" },
+      { id: "microsoft", label: "微软 Phi" },
+      { id: "google", label: "谷歌 Gemma" },
+      { id: "mistral", label: "Mistral" },
+      { id: "zhipu", label: "智谱清言" }
+    ];
+
+    function initFilters() {
+      const container = document.getElementById("companyFilterButtons");
+      container.innerHTML = COMPANIES.map(c => `
+        <button onclick="selectCompany('${c.id}')" id="filter-btn-${c.id}" class="px-3 py-1 rounded-lg text-xs font-medium transition ${c.id === selectedCompany ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">
+          ${c.label}
+        </button>
+      `).join("");
+    }
+
+    function selectCompany(cid) {
+      selectedCompany = cid;
+      initFilters();
+      renderCards();
+    }
+
+    function onVramSliderChange(val) {
+      filterVram = +val;
+      document.getElementById("vramDisplayBadge").textContent = val + " GB";
+      renderCards();
+    }
+
+    function onSearchChange() {
+      searchQuery = document.getElementById("searchInput").value.toLowerCase().trim();
+      renderCards();
+    }
+
+    function copyToClipboard(text, btnId) {
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById(btnId);
+      const original = btn.textContent;
+      btn.textContent = "已复制！";
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("modelsGrid");
+      const filtered = MODELS_DATA.filter(m => {
+        if (selectedCompany !== "all" && m.company_id !== selectedCompany) return false;
+        if (searchQuery) {
+          const haystack = (m.model_name + " " + m.company + " " + m.category + " " + m.type + " " + m.features.join(" ") + " " + m.gpus.join(" ")).toLowerCase();
+          if (!haystack.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs text-[var(--muted-foreground)]">未找到匹配的模型，请尝试调整筛选条件。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((m, idx) => {
+        const canRunSmoothly = filterVram >= m.min_vram;
+        const highlightClass = canRunSmoothly 
+          ? "border-emerald-500/50 bg-[var(--card)] ring-1 ring-emerald-500/20" 
+          : "border-[var(--border)] bg-[var(--card)] opacity-80";
+
+        const statusTag = canRunSmoothly
+          ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/10 text-emerald-500">✅ 你的显卡可跑</span>`
+          : `<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[var(--background)] text-[var(--muted-foreground)]">需 ≥ ${m.min_vram}G 显存</span>`;
+
+        return `
+          <div class="border rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-sm transition hover:shadow-md ${highlightClass}">
+            <div class="space-y-3">
+              <!-- Header info -->
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs text-[var(--muted-foreground)] font-medium">${m.company}</span>
+                  <h3 class="text-base font-bold text-[var(--foreground)] mt-0.5">${m.model_name}</h3>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">${m.badge}</span>
+                  ${statusTag}
+                </div>
+              </div>
+
+              <!-- Specs -->
+              <div class="grid grid-cols-2 gap-2 text-[11px] bg-[var(--background)] p-2.5 rounded-lg border border-[var(--border)]">
+                <div><span class="text-[var(--muted-foreground)]">参数架构:</span> <span class="font-medium">${m.type} (${m.params})</span></div>
+                <div><span class="text-[var(--muted-foreground)]">上下文:</span> <span class="font-medium">${m.context}</span></div>
+                <div><span class="text-[var(--muted-foreground)]">发布日期:</span> <span class="font-medium">${m.release_date}</span></div>
+                <div><span class="text-[var(--muted-foreground)]">主打场景:</span> <span class="font-medium">${m.category}</span></div>
+              </div>
+
+              <!-- Highlights -->
+              <div>
+                <div class="text-[11px] font-semibold text-[var(--foreground)] mb-1">核心技术亮点:</div>
+                <ul class="list-disc list-inside text-[11px] space-y-0.5 text-[var(--muted-foreground)]">
+                  ${m.features.map(f => `<li>${f}</li>`).join("")}
+                </ul>
+              </div>
+
+              <!-- Hardware Threshold Box -->
+              <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 space-y-1 text-[11px]">
+                <div class="flex items-center justify-between">
+                  <span class="text-[var(--muted-foreground)]">最小显存 (量化版):</span>
+                  <span class="font-bold text-[var(--foreground)] font-mono">${m.min_vram} GB</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[var(--muted-foreground)]">推荐显存 (流畅):</span>
+                  <span class="font-bold text-[var(--foreground)] font-mono">${m.rec_vram} GB+</span>
+                </div>
+                <div class="text-[10px] text-[var(--muted-foreground)] pt-0.5">
+                  <strong>推荐硬件:</strong> ${m.gpus.join(" · ")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+              <div class="flex items-center gap-1.5">
+                <button id="btn-ollama-${idx}" onclick="copyToClipboard('${m.ollama_cmd}', 'btn-ollama-${idx}')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition">
+                  📋 复制 Ollama 命令
+                </button>
+                <button id="btn-vllm-${idx}" onclick="copyToClipboard('${m.vllm_cmd}', 'btn-vllm-${idx}')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition">
+                  ⚡ 复制 vLLM 命令
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] pt-1">
+                <a href="${m.hf_url}" target="_blank" class="text-blue-500 hover:underline">Hugging Face ↗</a>
+                <a href="${m.ms_url}" target="_blank" class="text-blue-500 hover:underline">ModelScope 魔搭 ↗</a>
+                <a href="${m.gguf_url}" target="_blank" class="text-blue-500 hover:underline">GGUF 镜像 ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    initFilters();
+    renderCards();
+  </script>
+</body>
+</html>

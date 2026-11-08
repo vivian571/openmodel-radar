@@ -1,0 +1,312 @@
+[
+  {
+    "id": "qwen3.8-27b",
+    "company": "Alibaba (阿里通义)",
+    "company_id": "qwen",
+    "model_name": "Qwen3.8-27B",
+    "release_date": "2026-08-14",
+    "status": "Latest Open Release",
+    "category": "Reasoning & Agent Flagship",
+    "architecture": {
+      "type": "Dense",
+      "parameters": "27B",
+      "context_window": "128K (原生) / 可扩展至 1M",
+      "features": ["长链多步推理 (Thinking Mode)", "多模态原生视觉理解", "Agent 长程任务规划"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 16,
+      "recommended_vram_gb": 24,
+      "quant_recommendation": "Q4_K_M (约 17.5GB 显存) / FP8 (约 28GB)",
+      "target_gpu": ["RTX 4090 24G", "双卡 RTX 3060/4060 (16G+)", "Mac M2/M3/M4 (32GB+ 统一内存)", "Kaggle 双 T4 (32GB)"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "modelscope": "https://modelscope.cn/models/qwen/Qwen3.8-27B",
+      "ollama_tag": "qwen3.8:27b",
+      "gguf_repo": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run qwen3.8:27b",
+      "vllm": "vllm serve Qwen/Qwen3.8-27B --tensor-parallel-size 1 --gpu-memory-utilization 0.95"
+    }
+  },
+  {
+    "id": "qwen3-coder-30b",
+    "company": "Alibaba (阿里通义)",
+    "company_id": "qwen",
+    "model_name": "Qwen3-Coder-30B",
+    "release_date": "2025-07-22",
+    "status": "Active Stable",
+    "category": "Coding & Agent",
+    "architecture": {
+      "type": "Sparse MoE",
+      "parameters": "30B 总参数 / 3.3B 激活",
+      "context_window": "128K",
+      "features": ["代码智能体 (Agentic Coding)", "跨文件代码重构", "高吞吐 MoE 架构"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 18,
+      "recommended_vram_gb": 24,
+      "quant_recommendation": "Q4_K_M (约 19GB 显存)",
+      "target_gpu": ["RTX 3090/4090 24G", "Kaggle 2×T4 (32G)", "Mac M系列 (24GB+)"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/Qwen/Qwen3-Coder-30B",
+      "modelscope": "https://modelscope.cn/models/qwen/Qwen3-Coder-30B",
+      "ollama_tag": "qwen3-coder:30b",
+      "gguf_repo": "https://huggingface.co/unsloth/Qwen3-Coder-30B-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run qwen3-coder:30b",
+      "vllm": "vllm serve Qwen/Qwen3-Coder-30B --gpu-memory-utilization 0.9"
+    }
+  },
+  {
+    "id": "deepseek-r1",
+    "company": "DeepSeek (深度求索)",
+    "company_id": "deepseek",
+    "model_name": "DeepSeek-R1 (满血 671B / 蒸馏系列)",
+    "release_date": "2025-01-22",
+    "status": "Global Phenomenon",
+    "category": "Reasoning & Math",
+    "architecture": {
+      "type": "MoE (满血) / Dense (蒸馏端侧版 1.5B/7B/8B/14B/32B/70B)",
+      "parameters": "671B (37B 激活) 或 蒸馏版 7B~70B",
+      "context_window": "128K",
+      "features": ["强化学习冷启动慢思考", "自反思自验证 Chain-of-Thought", "开源权重与完整训练报告"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 6,
+      "recommended_vram_gb": 24,
+      "quant_recommendation": "个人推荐蒸馏版: 14B(需10G显存), 32B(需20G显存); 满血671B需多卡或专有集群",
+      "target_gpu": ["7B版: RTX 3060/4060 (8G+)", "14B/32B版: RTX 4090 (24G)", "70B版: 双卡 4090 或 Mac 64G+", "满血671B: 8×H100 或 量化多机"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+      "modelscope": "https://modelscope.cn/models/deepseek-ai/DeepSeek-R1",
+      "ollama_tag": "deepseek-r1:14b",
+      "gguf_repo": "https://huggingface.co/unsloth/DeepSeek-R1-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run deepseek-r1:14b",
+      "vllm": "vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B --tensor-parallel-size 1"
+    }
+  },
+  {
+    "id": "deepseek-v3.1",
+    "company": "DeepSeek (深度求索)",
+    "company_id": "deepseek",
+    "model_name": "DeepSeek-V3.1",
+    "release_date": "2025-05-18",
+    "status": "Active Flagship",
+    "category": "General & Agent",
+    "architecture": {
+      "type": "Sparse MoE (MLA 多头潜在注意力 + DeepSeekMoE)",
+      "parameters": "671B (37B 激活)",
+      "context_window": "128K",
+      "features": ["双模态思考模式切换 (Thinking/Non-Thinking)", "强工具调用 (Tool Calling)", "高性价比推理"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 24,
+      "recommended_vram_gb": 80,
+      "quant_recommendation": "FP8 量化需多卡，日常单机推荐云端 API 或量化蒸馏衍生版",
+      "target_gpu": ["企业/私有化: 4×H20 / 4×A100 (80G)", "个人推荐使用官方 API 或轻量蒸馏版"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+      "modelscope": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V3",
+      "ollama_tag": "deepseek-v3",
+      "gguf_repo": "https://huggingface.co/unsloth/DeepSeek-V3-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run deepseek-v3",
+      "vllm": "vllm serve deepseek-ai/DeepSeek-V3 --tensor-parallel-size 8"
+    }
+  },
+  {
+    "id": "llama-3.3-70b",
+    "company": "Meta (开源旗舰)",
+    "company_id": "meta",
+    "model_name": "Llama 3.3 70B Instruct",
+    "release_date": "2024-12-06",
+    "status": "Industry Standard",
+    "category": "General Foundation",
+    "architecture": {
+      "type": "Dense",
+      "parameters": "70B",
+      "context_window": "128K",
+      "features": ["能力比肩 Llama 3.1 405B 的极致效率版", "多语言知识与高精度指令遵循", "社区生态最庞大"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 38,
+      "recommended_vram_gb": 48,
+      "quant_recommendation": "Q4_K_M (约 40GB 显存) / 2-bit (约 24GB)",
+      "target_gpu": ["双卡 RTX 3090/4090 (24G×2)", "Mac M2/M3/M4 Max/Studio (64GB+)", "单卡 A6000 48G"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+      "modelscope": "https://modelscope.cn/models/LLM-Research/Llama-3.3-70B-Instruct",
+      "ollama_tag": "llama3.3:70b",
+      "gguf_repo": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run llama3.3:70b",
+      "vllm": "vllm serve meta-llama/Llama-3.3-70B-Instruct --tensor-parallel-size 2"
+    }
+  },
+  {
+    "id": "llama-3.2-vision",
+    "company": "Meta (开源旗舰)",
+    "company_id": "meta",
+    "model_name": "Llama 3.2 Vision (11B / 90B)",
+    "release_date": "2024-09-25",
+    "status": "Active Multimodal",
+    "category": "Multimodal Vision",
+    "architecture": {
+      "type": "Dense Multimodal",
+      "parameters": "11B / 90B",
+      "context_window": "128K",
+      "features": ["高分辨率图像与图表理解", "端侧与消费级可跑的多模态视觉", "开箱即用 OCR 与文档解析"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 8,
+      "recommended_vram_gb": 16,
+      "quant_recommendation": "11B 版 Q4_K_M 仅需 8~9GB 显存",
+      "target_gpu": ["11B版: RTX 3060 12G / RTX 4070 / Mac 16G+", "90B版: 4×4090 或 A100"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct",
+      "modelscope": "https://modelscope.cn/models/LLM-Research/Llama-3.2-11B-Vision-Instruct",
+      "ollama_tag": "llama3.2-vision:11b",
+      "gguf_repo": "https://huggingface.co/unsloth/Llama-3.2-11B-Vision-Instruct-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run llama3.2-vision:11b",
+      "vllm": "vllm serve meta-llama/Llama-3.2-11B-Vision-Instruct"
+    }
+  },
+  {
+    "id": "phi-4-14b",
+    "company": "Microsoft (微软)",
+    "company_id": "microsoft",
+    "model_name": "Phi-4 (14B Reasoning)",
+    "release_date": "2024-12-12",
+    "status": "Active Top SLM",
+    "category": "Small Language Model (SLM) & Reasoning",
+    "architecture": {
+      "type": "Dense",
+      "parameters": "14B",
+      "context_window": "16K / 32K",
+      "features": ["小参数越级表现（数学与逻辑推理极强）", "高质量合成数据与教科书数据训练", "极佳的单卡端侧部署效率"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 9,
+      "recommended_vram_gb": 16,
+      "quant_recommendation": "Q4_K_M (约 9.5GB 显存) / FP16 (约 28GB)",
+      "target_gpu": ["RTX 3060 12G", "RTX 4060Ti 16G", "RTX 4080/4090", "Mac M系列 (16GB+)"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/microsoft/phi-4",
+      "modelscope": "https://modelscope.cn/models/LLM-Research/phi-4",
+      "ollama_tag": "phi4:14b",
+      "gguf_repo": "https://huggingface.co/unsloth/phi-4-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run phi4:14b",
+      "vllm": "vllm serve microsoft/phi-4 --trust-remote-code"
+    }
+  },
+  {
+    "id": "gemma-2-27b",
+    "company": "Google (谷歌)",
+    "company_id": "google",
+    "model_name": "Gemma 2 (27B / 9B / 2B)",
+    "release_date": "2024-06-27",
+    "status": "Active Stable",
+    "category": "General Foundation",
+    "architecture": {
+      "type": "Dense (Sliding Window Attention + Logit Soft-Capping)",
+      "parameters": "27B / 9B / 2B",
+      "context_window": "8K",
+      "features": ["同参数级别极佳的学术评测分数", "知识密度高，蒸馏效果卓越", "2B/9B 版极易在笔记本与移动端部署"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 6,
+      "recommended_vram_gb": 20,
+      "quant_recommendation": "9B版仅需 6GB 显存; 27B版 Q4_K_M 需 16~18GB 显存",
+      "target_gpu": ["9B: RTX 3060 12G", "27B: RTX 4090 24G 或 双 T4 (32G)", "Mac M系列 (24GB+)"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/google/gemma-2-27b-it",
+      "modelscope": "https://modelscope.cn/models/LLM-Research/gemma-2-27b-it",
+      "ollama_tag": "gemma2:27b",
+      "gguf_repo": "https://huggingface.co/bartowski/gemma-2-27b-it-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run gemma2:27b",
+      "vllm": "vllm serve google/gemma-2-27b-it"
+    }
+  },
+  {
+    "id": "mistral-large-2",
+    "company": "Mistral AI",
+    "company_id": "mistral",
+    "model_name": "Mistral Large 2 (123B) & Codestral (22B)",
+    "release_date": "2024-07-24",
+    "status": "Active Frontier",
+    "category": "Coding & Enterprise",
+    "architecture": {
+      "type": "Dense",
+      "parameters": "123B (Large 2) / 22B (Codestral)",
+      "context_window": "128K (Large 2) / 256K (Codestral)",
+      "features": ["80+ 编程语言原生支持", "卓越的代码生成、FIM (Fill-in-the-Middle) 与推理", "极佳的多语言翻译"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 14,
+      "recommended_vram_gb": 64,
+      "quant_recommendation": "Codestral 22B: Q4_K_M 仅需 14GB 显存; Large 2 123B: 需双卡 48G+ 或 Mac 128G",
+      "target_gpu": ["Codestral: RTX 4070Ti/4080/4090", "Large 2: 2×A6000 48G 或 Mac Studio 128G+"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407",
+      "modelscope": "https://modelscope.cn/models/LLM-Research/Mistral-Large-Instruct-2407",
+      "ollama_tag": "codestral:22b",
+      "gguf_repo": "https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run codestral:22b",
+      "vllm": "vllm serve mistralai/Codestral-22B-v0.1"
+    }
+  },
+  {
+    "id": "glm-4-9b-chat",
+    "company": "Zhipu AI (智谱清言)",
+    "company_id": "zhipu",
+    "model_name": "GLM-4-9B-Chat / GLM-4V",
+    "release_date": "2024-06-05",
+    "status": "Active Community Choice",
+    "category": "Bilingual & Function Calling",
+    "architecture": {
+      "type": "Dense",
+      "parameters": "9B",
+      "context_window": "128K (Chat) / 1M (GLM-4-9B-Chat-1M)",
+      "features": ["极佳的中文语义理解", "原生多模态视觉 (GLM-4V-9B)", "支持多轮函数调用 (Function Call) 与网页浏览"]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 6,
+      "recommended_vram_gb": 12,
+      "quant_recommendation": "INT4 (约 5.5GB 显存) / FP16 (约 18GB)",
+      "target_gpu": ["RTX 3060 12G", "RTX 4060 8G", "Mac M系列 (16G+)", "端侧工控机"]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/THUDM/glm-4-9b-chat",
+      "modelscope": "https://modelscope.cn/models/ZhipuAI/glm-4-9b-chat",
+      "ollama_tag": "glm4:9b",
+      "gguf_repo": "https://huggingface.co/THUDM/glm-4-9b-chat-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run glm4:9b",
+      "vllm": "vllm serve THUDM/glm-4-9b-chat --trust-remote-code"
+    }
+  }
+]
