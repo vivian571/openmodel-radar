@@ -11,13 +11,22 @@
       "type": "Dense",
       "parameters": "27B",
       "context_window": "128K (原生) / 可扩展至 1M",
-      "features": ["长链多步推理 (Thinking Mode)", "多模态原生视觉理解", "Agent 长程任务规划"]
+      "features": [
+        "长链多步推理 (Thinking Mode)",
+        "多模态原生视觉理解",
+        "Agent 长程任务规划"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 16,
       "recommended_vram_gb": 24,
       "quant_recommendation": "Q4_K_M (约 17.5GB 显存) / FP8 (约 28GB)",
-      "target_gpu": ["RTX 4090 24G", "双卡 RTX 3060/4060 (16G+)", "Mac M2/M3/M4 (32GB+ 统一内存)", "Kaggle 双 T4 (32GB)"]
+      "target_gpu": [
+        "RTX 4090 24G",
+        "双卡 RTX 3060/4060 (16G+)",
+        "Mac M2/M3/M4 (32GB+ 统一内存)",
+        "Kaggle 双 T4 (32GB)"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/Qwen/Qwen3.8-27B",
@@ -42,13 +51,21 @@
       "type": "Sparse MoE",
       "parameters": "30B 总参数 / 3.3B 激活",
       "context_window": "128K",
-      "features": ["代码智能体 (Agentic Coding)", "跨文件代码重构", "高吞吐 MoE 架构"]
+      "features": [
+        "代码智能体 (Agentic Coding)",
+        "跨文件代码重构",
+        "高吞吐 MoE 架构"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 18,
       "recommended_vram_gb": 24,
       "quant_recommendation": "Q4_K_M (约 19GB 显存)",
-      "target_gpu": ["RTX 3090/4090 24G", "Kaggle 2×T4 (32G)", "Mac M系列 (24GB+)"]
+      "target_gpu": [
+        "RTX 3090/4090 24G",
+        "Kaggle 2×T4 (32G)",
+        "Mac M系列 (24GB+)"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/Qwen/Qwen3-Coder-30B",
@@ -73,13 +90,22 @@
       "type": "MoE (满血) / Dense (蒸馏端侧版 1.5B/7B/8B/14B/32B/70B)",
       "parameters": "671B (37B 激活) 或 蒸馏版 7B~70B",
       "context_window": "128K",
-      "features": ["强化学习冷启动慢思考", "自反思自验证 Chain-of-Thought", "开源权重与完整训练报告"]
+      "features": [
+        "强化学习冷启动慢思考",
+        "自反思自验证 Chain-of-Thought",
+        "开源权重与完整训练报告"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 6,
       "recommended_vram_gb": 24,
       "quant_recommendation": "个人推荐蒸馏版: 14B(需10G显存), 32B(需20G显存); 满血671B需多卡或专有集群",
-      "target_gpu": ["7B版: RTX 3060/4060 (8G+)", "14B/32B版: RTX 4090 (24G)", "70B版: 双卡 4090 或 Mac 64G+", "满血671B: 8×H100 或 量化多机"]
+      "target_gpu": [
+        "7B版: RTX 3060/4060 (8G+)",
+        "14B/32B版: RTX 4090 (24G)",
+        "70B版: 双卡 4090 或 Mac 64G+",
+        "满血671B: 8×H100 或 量化多机"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
@@ -104,13 +130,20 @@
       "type": "Sparse MoE (MLA 多头潜在注意力 + DeepSeekMoE)",
       "parameters": "671B (37B 激活)",
       "context_window": "128K",
-      "features": ["双模态思考模式切换 (Thinking/Non-Thinking)", "强工具调用 (Tool Calling)", "高性价比推理"]
+      "features": [
+        "双模态思考模式切换 (Thinking/Non-Thinking)",
+        "强工具调用 (Tool Calling)",
+        "高性价比推理"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 24,
       "recommended_vram_gb": 80,
       "quant_recommendation": "FP8 量化需多卡，日常单机推荐云端 API 或量化蒸馏衍生版",
-      "target_gpu": ["企业/私有化: 4×H20 / 4×A100 (80G)", "个人推荐使用官方 API 或轻量蒸馏版"]
+      "target_gpu": [
+        "企业/私有化: 4×H20 / 4×A100 (80G)",
+        "个人推荐使用官方 API 或轻量蒸馏版"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
@@ -135,13 +168,21 @@
       "type": "Dense",
       "parameters": "70B",
       "context_window": "128K",
-      "features": ["能力比肩 Llama 3.1 405B 的极致效率版", "多语言知识与高精度指令遵循", "社区生态最庞大"]
+      "features": [
+        "能力比肩 Llama 3.1 405B 的极致效率版",
+        "多语言知识与高精度指令遵循",
+        "社区生态最庞大"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 38,
       "recommended_vram_gb": 48,
       "quant_recommendation": "Q4_K_M (约 40GB 显存) / 2-bit (约 24GB)",
-      "target_gpu": ["双卡 RTX 3090/4090 (24G×2)", "Mac M2/M3/M4 Max/Studio (64GB+)", "单卡 A6000 48G"]
+      "target_gpu": [
+        "双卡 RTX 3090/4090 (24G×2)",
+        "Mac M2/M3/M4 Max/Studio (64GB+)",
+        "单卡 A6000 48G"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
@@ -166,13 +207,20 @@
       "type": "Dense Multimodal",
       "parameters": "11B / 90B",
       "context_window": "128K",
-      "features": ["高分辨率图像与图表理解", "端侧与消费级可跑的多模态视觉", "开箱即用 OCR 与文档解析"]
+      "features": [
+        "高分辨率图像与图表理解",
+        "端侧与消费级可跑的多模态视觉",
+        "开箱即用 OCR 与文档解析"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 8,
       "recommended_vram_gb": 16,
       "quant_recommendation": "11B 版 Q4_K_M 仅需 8~9GB 显存",
-      "target_gpu": ["11B版: RTX 3060 12G / RTX 4070 / Mac 16G+", "90B版: 4×4090 或 A100"]
+      "target_gpu": [
+        "11B版: RTX 3060 12G / RTX 4070 / Mac 16G+",
+        "90B版: 4×4090 或 A100"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct",
@@ -197,13 +245,22 @@
       "type": "Dense",
       "parameters": "14B",
       "context_window": "16K / 32K",
-      "features": ["小参数越级表现（数学与逻辑推理极强）", "高质量合成数据与教科书数据训练", "极佳的单卡端侧部署效率"]
+      "features": [
+        "小参数越级表现（数学与逻辑推理极强）",
+        "高质量合成数据与教科书数据训练",
+        "极佳的单卡端侧部署效率"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 9,
       "recommended_vram_gb": 16,
       "quant_recommendation": "Q4_K_M (约 9.5GB 显存) / FP16 (约 28GB)",
-      "target_gpu": ["RTX 3060 12G", "RTX 4060Ti 16G", "RTX 4080/4090", "Mac M系列 (16GB+)"]
+      "target_gpu": [
+        "RTX 3060 12G",
+        "RTX 4060Ti 16G",
+        "RTX 4080/4090",
+        "Mac M系列 (16GB+)"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/microsoft/phi-4",
@@ -228,13 +285,21 @@
       "type": "Dense (Sliding Window Attention + Logit Soft-Capping)",
       "parameters": "27B / 9B / 2B",
       "context_window": "8K",
-      "features": ["同参数级别极佳的学术评测分数", "知识密度高，蒸馏效果卓越", "2B/9B 版极易在笔记本与移动端部署"]
+      "features": [
+        "同参数级别极佳的学术评测分数",
+        "知识密度高，蒸馏效果卓越",
+        "2B/9B 版极易在笔记本与移动端部署"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 6,
       "recommended_vram_gb": 20,
       "quant_recommendation": "9B版仅需 6GB 显存; 27B版 Q4_K_M 需 16~18GB 显存",
-      "target_gpu": ["9B: RTX 3060 12G", "27B: RTX 4090 24G 或 双 T4 (32G)", "Mac M系列 (24GB+)"]
+      "target_gpu": [
+        "9B: RTX 3060 12G",
+        "27B: RTX 4090 24G 或 双 T4 (32G)",
+        "Mac M系列 (24GB+)"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/google/gemma-2-27b-it",
@@ -259,13 +324,20 @@
       "type": "Dense",
       "parameters": "123B (Large 2) / 22B (Codestral)",
       "context_window": "128K (Large 2) / 256K (Codestral)",
-      "features": ["80+ 编程语言原生支持", "卓越的代码生成、FIM (Fill-in-the-Middle) 与推理", "极佳的多语言翻译"]
+      "features": [
+        "80+ 编程语言原生支持",
+        "卓越的代码生成、FIM (Fill-in-the-Middle) 与推理",
+        "极佳的多语言翻译"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 14,
       "recommended_vram_gb": 64,
       "quant_recommendation": "Codestral 22B: Q4_K_M 仅需 14GB 显存; Large 2 123B: 需双卡 48G+ 或 Mac 128G",
-      "target_gpu": ["Codestral: RTX 4070Ti/4080/4090", "Large 2: 2×A6000 48G 或 Mac Studio 128G+"]
+      "target_gpu": [
+        "Codestral: RTX 4070Ti/4080/4090",
+        "Large 2: 2×A6000 48G 或 Mac Studio 128G+"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407",
@@ -290,13 +362,22 @@
       "type": "Dense",
       "parameters": "9B",
       "context_window": "128K (Chat) / 1M (GLM-4-9B-Chat-1M)",
-      "features": ["极佳的中文语义理解", "原生多模态视觉 (GLM-4V-9B)", "支持多轮函数调用 (Function Call) 与网页浏览"]
+      "features": [
+        "极佳的中文语义理解",
+        "原生多模态视觉 (GLM-4V-9B)",
+        "支持多轮函数调用 (Function Call) 与网页浏览"
+      ]
     },
     "hardware_requirements": {
       "min_vram_gb": 6,
       "recommended_vram_gb": 12,
       "quant_recommendation": "INT4 (约 5.5GB 显存) / FP16 (约 18GB)",
-      "target_gpu": ["RTX 3060 12G", "RTX 4060 8G", "Mac M系列 (16G+)", "端侧工控机"]
+      "target_gpu": [
+        "RTX 3060 12G",
+        "RTX 4060 8G",
+        "Mac M系列 (16G+)",
+        "端侧工控机"
+      ]
     },
     "downloads": {
       "huggingface": "https://huggingface.co/THUDM/glm-4-9b-chat",
@@ -307,6 +388,202 @@
     "quick_run": {
       "ollama": "ollama run glm4:9b",
       "vllm": "vllm serve THUDM/glm-4-9b-chat --trust-remote-code"
+    }
+  },
+  {
+    "id": "deepseek-v4.1-flash-1017",
+    "company": "DeepSeek (深度求索)",
+    "company_id": "deepseek",
+    "model_name": "DeepSeek-V4.1-Flash-1017",
+    "release_date": "2026-10-17",
+    "status": "Latest Open Release",
+    "category": "Reasoning & Agent",
+    "architecture": {
+      "type": "Sparse MoE (multimodal + Engram memory)",
+      "parameters": "552B (8B~16B 激活)",
+      "context_window": "1M",
+      "features": [
+        "原生图文输入",
+        "强化推理/代码/Agent",
+        "更短输出",
+        "MIT 权重"
+      ]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 64,
+      "recommended_vram_gb": 192,
+      "quant_recommendation": "FP8 多卡；单卡建议 API 或蒸馏版",
+      "target_gpu": [
+        "4×H100/H20 (80G)",
+        "Mac Studio 512G+ (量化)"
+      ]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "modelscope": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "ollama_tag": "",
+      "gguf_repo": ""
+    },
+    "quick_run": {
+      "ollama": "(未发布官方 Ollama tag)",
+      "vllm": "vllm serve deepseek-ai/DeepSeek-V4.1-Flash-1017 --tensor-parallel-size 4"
+    }
+  },
+  {
+    "id": "glm-5.3-flash",
+    "company": "Z.ai (智谱)",
+    "company_id": "zhipu",
+    "model_name": "GLM-5.3-Flash (320B-A18B)",
+    "release_date": "2026-08-01",
+    "status": "Active Flagship",
+    "category": "Multimodal & Coding",
+    "architecture": {
+      "type": "Sparse + Linear Attention MoE",
+      "parameters": "320B / 18B 激活",
+      "context_window": "1M",
+      "features": [
+        "GLM-5 系列首个原生多模态",
+        "MIT 许可",
+        "稀疏+线性注意力降本",
+        "编码旗舰衍生"
+      ]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 80,
+      "recommended_vram_gb": 128,
+      "quant_recommendation": "社区量化 <100GB 可在 128GB Mac 跑",
+      "target_gpu": [
+        "Mac Studio 128G+ (量化)",
+        "多卡 A100/H20"
+      ]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "modelscope": "https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash",
+      "ollama_tag": "",
+      "gguf_repo": ""
+    },
+    "quick_run": {
+      "ollama": "(cloud tag only)",
+      "vllm": "vllm serve zai-org/GLM-5.3-Flash --tensor-parallel-size 4"
+    }
+  },
+  {
+    "id": "kimi-k3.1-pro",
+    "company": "Moonshot AI (月之暗面)",
+    "company_id": "moonshot",
+    "model_name": "Kimi K3.1 Pro (2.8T-A104B)",
+    "release_date": "2026-11-04",
+    "status": "Latest Open Release",
+    "category": "Agent Flagship",
+    "architecture": {
+      "type": "Sparse MoE (MXFP4 QAT)",
+      "parameters": "2.8T / 104B 激活",
+      "context_window": "1M",
+      "features": [
+        "多模态 (图像输入)",
+        "超长程 Agent",
+        "MXFP4 量化感知训练",
+        "约 1.4TB 权重"
+      ]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 640,
+      "recommended_vram_gb": 1280,
+      "quant_recommendation": "MXFP4 需多节点；非个人硬件",
+      "target_gpu": [
+        "多节点 H100/H200 集群"
+      ]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "modelscope": "",
+      "ollama_tag": "",
+      "gguf_repo": ""
+    },
+    "quick_run": {
+      "ollama": "(需多节点，未提供 Ollama tag)",
+      "vllm": "vllm serve moonshotai/Kimi-K3.1-Pro --tensor-parallel-size 16"
+    }
+  },
+  {
+    "id": "gemma-4-26b-a4b",
+    "company": "Google (谷歌 DeepMind)",
+    "company_id": "google",
+    "model_name": "Gemma 4 26B-A4B",
+    "release_date": "2026-03-01",
+    "status": "Active Stable",
+    "category": "General & Multimodal",
+    "architecture": {
+      "type": "Sparse MoE",
+      "parameters": "26B / 3.8B 激活",
+      "context_window": "256K",
+      "features": [
+        "文本+图像输入",
+        "Apache 2.0",
+        "端侧友好",
+        "另有 E2B/E4B/12B/31B 尺寸"
+      ]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 16,
+      "recommended_vram_gb": 24,
+      "quant_recommendation": "Q4 约 16GB",
+      "target_gpu": [
+        "RTX 4060Ti 16G",
+        "RTX 4090 24G",
+        "Mac M系列 24G+"
+      ]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/google/gemma-4-26b-it",
+      "modelscope": "https://modelscope.cn/models/google/gemma-4-26b-it",
+      "ollama_tag": "gemma4:26b",
+      "gguf_repo": "https://huggingface.co/unsloth/gemma-4-26b-GGUF"
+    },
+    "quick_run": {
+      "ollama": "ollama run gemma4:26b",
+      "vllm": "vllm serve google/gemma-4-26b-it"
+    }
+  },
+  {
+    "id": "gpt-oss-120b",
+    "company": "OpenAI",
+    "company_id": "openai",
+    "model_name": "gpt-oss-120b (117B-A5.1B)",
+    "release_date": "2025-08-05",
+    "status": "Active Stable",
+    "category": "Reasoning & Coding",
+    "architecture": {
+      "type": "Sparse MoE (MXFP4)",
+      "parameters": "117B / 5.1B 激活",
+      "context_window": "128K",
+      "features": [
+        "Apache 2.0",
+        "单卡 80GB 可跑",
+        "工具调用",
+        "20b 版 16GB 可跑"
+      ]
+    },
+    "hardware_requirements": {
+      "min_vram_gb": 64,
+      "recommended_vram_gb": 80,
+      "quant_recommendation": "MXFP4 原生量化；20b 版仅需 16GB",
+      "target_gpu": [
+        "H100/MI300X 80G",
+        "RTX 4090 24G (20b 版)",
+        "Mac 32G+ (20b 版)"
+      ]
+    },
+    "downloads": {
+      "huggingface": "https://huggingface.co/openai/gpt-oss-120b",
+      "modelscope": "https://modelscope.cn/models/openai/gpt-oss-120b",
+      "ollama_tag": "gpt-oss:120b",
+      "gguf_repo": ""
+    },
+    "quick_run": {
+      "ollama": "ollama run gpt-oss:120b",
+      "vllm": "vllm serve openai/gpt-oss-120b"
     }
   }
 ]

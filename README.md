@@ -2,19 +2,19 @@
 
 > **实时追踪、精准配置、一键拉起**。收录全球顶尖 AI 实验室（阿里 Qwen、DeepSeek、Meta Llama、微软 Phi、谷歌 Gemma、Mistral、智谱 GLM 等）的最新开源模型、下载地址、显存门槛与开箱即用运行命令。
 
-*最后更新时间: 2026-11-08 | 已收录主流最新旗舰模型: 10 款*
+*最后更新时间: 2026-12-02 | 已收录主流最新旗舰模型: 15 款*
 
 ---
 
 ## 🧭 硬件配置速查梯队 (根据你的显卡对号入座)
 
-| 显存档位 | 推荐 GPU 设备 | 可丝滑运行的最新旗舰开源模型 |
+| 显存档位 | 推荐 GPU 设备 | 可运行的最新旗舰开源模型 |
 | :--- | :--- | :--- |
-| **轻量级 (≤ 8GB)** | RTX 3060/4060 8G, 笔记本端侧 | `GLM-4-9B (INT4)`, `Gemma-2-9B (Q4)`, `Phi-4-mini` |
-| **主流级 (12GB ~ 16GB)** | RTX 3060 12G, RTX 4070 12G, RTX 4060Ti 16G, Mac 16G | `Phi-4 (14B Q4)`, `Llama-3.2-Vision (11B)`, `Codestral (22B Q4)`, `DeepSeek-R1 (14B)` |
-| **单卡旗舰 (24GB)** | RTX 3090 / RTX 4090 (24G), Mac 24G+ | **`Qwen3.8 (27B Q4)`**, **`Qwen3-Coder (30B Q4)`**, `DeepSeek-R1 (32B)`, `Gemma-2 (27B)` |
-| **双卡/算力平台 (32GB ~ 48GB)** | Kaggle 免费双 T4 (32G), 双卡 4090 (48G), Mac 64G+ | **`Qwen3.8-27B (FP8)`**, `Llama-3.3-70B (Q4_K_M)`, `DeepSeek-R1-Distill-70B` |
-| **企业级多卡集群 (80GB+)** | 4×A100, 8×H100/H20, Mac Studio 128G+ | `DeepSeek-R1 (满血 671B)`, `DeepSeek-V3.1 (671B)`, `Llama-3.1-405B` |
+| **轻量级 (≤ 8GB)** | RTX 3060/4060 8G, 笔记本端侧 | _暂无收录_ |
+| **主流级 (12GB ~ 16GB)** | RTX 3060 12G, RTX 4070, RTX 4060Ti 16G, Mac 16G | `DeepSeek-R1 (满血 671B / 蒸馏系列)`, `Llama 3.2 Vision (11B / 90B)`, `Phi-4 (14B Reasoning)`, `Gemma 2 (27B / 9B / 2B)`, `GLM-4-9B-Chat / GLM-4V` |
+| **单卡旗舰 (24GB)** | RTX 3090 / RTX 4090 (24G), Mac 24G+ | `Qwen3.8-27B`, `Qwen3-Coder-30B`, `Gemma 4 26B-A4B` |
+| **双卡/算力平台 (32GB ~ 48GB)** | Kaggle 双 T4 (32G), 双卡 4090, Mac 64G+ | `DeepSeek-V3.1`, `Llama 3.3 70B Instruct`, `Mistral Large 2 (123B) & Codestral (22B)` |
+| **企业级多卡集群 (80GB+)** | 4×A100, 8×H100/H20, 多节点 | `DeepSeek-V4.1-Flash-1017`, `GLM-5.3-Flash (320B-A18B)`, `Kimi K3.1 Pro (2.8T-A104B)`, `gpt-oss-120b (117B-A5.1B)` |
 
 ---
 
@@ -147,5 +147,70 @@
 - **快速拉起命令**:
   - **Ollama**: `ollama run glm4:9b`
   - **vLLM**: `vllm serve THUDM/glm-4-9b-chat --trust-remote-code`
+
+---
+
+### 🚀 DeepSeek-V4.1-Flash-1017 (DeepSeek (深度求索))
+- **发布时间**: `2026-10-17` | **定位**: `Reasoning & Agent` | **状态**: `Latest Open Release`
+- **架构参数**: Sparse MoE (multimodal + Engram memory) · 参数量: `552B (8B~16B 激活)` · 上下文: `1M`
+- **核心亮点**: 原生图文输入, 强化推理/代码/Agent, 更短输出, MIT 权重
+- **硬件门槛**: 最小显存 `64GB` (量化版) / 推荐 `192GB`
+- **适配 GPU**: 4×H100/H20 (80G), Mac Studio 512G+ (量化)
+- **下载地址**: [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) · [ModelScope 魔搭](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017) · [GGUF 量化库]()
+- **快速拉起命令**:
+  - **Ollama**: `(未发布官方 Ollama tag)`
+  - **vLLM**: `vllm serve deepseek-ai/DeepSeek-V4.1-Flash-1017 --tensor-parallel-size 4`
+
+---
+
+### 🚀 GLM-5.3-Flash (320B-A18B) (Z.ai (智谱))
+- **发布时间**: `2026-08-01` | **定位**: `Multimodal & Coding` | **状态**: `Active Flagship`
+- **架构参数**: Sparse + Linear Attention MoE · 参数量: `320B / 18B 激活` · 上下文: `1M`
+- **核心亮点**: GLM-5 系列首个原生多模态, MIT 许可, 稀疏+线性注意力降本, 编码旗舰衍生
+- **硬件门槛**: 最小显存 `80GB` (量化版) / 推荐 `128GB`
+- **适配 GPU**: Mac Studio 128G+ (量化), 多卡 A100/H20
+- **下载地址**: [Hugging Face](https://huggingface.co/zai-org/GLM-5.3-Flash) · [ModelScope 魔搭](https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash) · [GGUF 量化库]()
+- **快速拉起命令**:
+  - **Ollama**: `(cloud tag only)`
+  - **vLLM**: `vllm serve zai-org/GLM-5.3-Flash --tensor-parallel-size 4`
+
+---
+
+### 🚀 Kimi K3.1 Pro (2.8T-A104B) (Moonshot AI (月之暗面))
+- **发布时间**: `2026-11-04` | **定位**: `Agent Flagship` | **状态**: `Latest Open Release`
+- **架构参数**: Sparse MoE (MXFP4 QAT) · 参数量: `2.8T / 104B 激活` · 上下文: `1M`
+- **核心亮点**: 多模态 (图像输入), 超长程 Agent, MXFP4 量化感知训练, 约 1.4TB 权重
+- **硬件门槛**: 最小显存 `640GB` (量化版) / 推荐 `1280GB`
+- **适配 GPU**: 多节点 H100/H200 集群
+- **下载地址**: [Hugging Face](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) · [ModelScope 魔搭]() · [GGUF 量化库]()
+- **快速拉起命令**:
+  - **Ollama**: `(需多节点，未提供 Ollama tag)`
+  - **vLLM**: `vllm serve moonshotai/Kimi-K3.1-Pro --tensor-parallel-size 16`
+
+---
+
+### 🚀 Gemma 4 26B-A4B (Google (谷歌 DeepMind))
+- **发布时间**: `2026-03-01` | **定位**: `General & Multimodal` | **状态**: `Active Stable`
+- **架构参数**: Sparse MoE · 参数量: `26B / 3.8B 激活` · 上下文: `256K`
+- **核心亮点**: 文本+图像输入, Apache 2.0, 端侧友好, 另有 E2B/E4B/12B/31B 尺寸
+- **硬件门槛**: 最小显存 `16GB` (量化版) / 推荐 `24GB`
+- **适配 GPU**: RTX 4060Ti 16G, RTX 4090 24G, Mac M系列 24G+
+- **下载地址**: [Hugging Face](https://huggingface.co/google/gemma-4-26b-it) · [ModelScope 魔搭](https://modelscope.cn/models/google/gemma-4-26b-it) · [GGUF 量化库](https://huggingface.co/unsloth/gemma-4-26b-GGUF)
+- **快速拉起命令**:
+  - **Ollama**: `ollama run gemma4:26b`
+  - **vLLM**: `vllm serve google/gemma-4-26b-it`
+
+---
+
+### 🚀 gpt-oss-120b (117B-A5.1B) (OpenAI)
+- **发布时间**: `2025-08-05` | **定位**: `Reasoning & Coding` | **状态**: `Active Stable`
+- **架构参数**: Sparse MoE (MXFP4) · 参数量: `117B / 5.1B 激活` · 上下文: `128K`
+- **核心亮点**: Apache 2.0, 单卡 80GB 可跑, 工具调用, 20b 版 16GB 可跑
+- **硬件门槛**: 最小显存 `64GB` (量化版) / 推荐 `80GB`
+- **适配 GPU**: H100/MI300X 80G, RTX 4090 24G (20b 版), Mac 32G+ (20b 版)
+- **下载地址**: [Hugging Face](https://huggingface.co/openai/gpt-oss-120b) · [ModelScope 魔搭](https://modelscope.cn/models/openai/gpt-oss-120b) · [GGUF 量化库]()
+- **快速拉起命令**:
+  - **Ollama**: `ollama run gpt-oss:120b`
+  - **vLLM**: `vllm serve openai/gpt-oss-120b`
 
 ---
